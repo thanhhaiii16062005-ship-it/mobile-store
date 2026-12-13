@@ -7002,3 +7002,87 @@ body {
         flex-direction: column;
     }
 }
+
+/* ================= BRAND LOGO ================= */
+
+.brands {
+    padding: 80px 0;
+    background: #0b0b0b;
+}
+
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.brand-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    min-height: 210px;
+    background: linear-gradient(145deg, #191919, #101010);
+    border: 1px solid #292929;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.brand-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6b66c;
+    box-shadow: 0 10px 30px rgba(214, 182, 108, 0.12);
+}
+
+.brand-logo {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.brand-logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.brand-card:hover .brand-logo img {
+    transform: scale(1.12);
+}
+
+.brand-card h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 5px 0;
+}
+
+.brand-card p {
+    color: #aaa;
+    font-size: 14px;
+    margin: 5px 0 0;
+}
+
+@media (max-width: 768px) {
+    .brand-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .brand-card {
+        min-height: 180px;
+        padding: 25px 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
