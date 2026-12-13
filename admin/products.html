@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -127,32 +128,17 @@
 
                 </div>
 
-
+                <!-- LỌC THƯƠNG HIỆU TỰ ĐỘNG -->
                 <select id="productBrandFilter">
 
                     <option value="">
                         Tất cả thương hiệu
                     </option>
 
-                    <option value="Apple">
-                        Apple
-                    </option>
-
-                    <option value="Samsung">
-                        Samsung
-                    </option>
-
-                    <option value="Xiaomi">
-                        Xiaomi
-                    </option>
-
-                    <option value="OPPO">
-                        OPPO
-                    </option>
-
                 </select>
 
 
+                <!-- SẮP XẾP -->
                 <select id="productSort">
 
                     <option value="newest">
@@ -199,29 +185,17 @@
 
                             <tr>
 
-                                <th>
-                                    Sản phẩm
-                                </th>
+                                <th>Sản phẩm</th>
 
-                                <th>
-                                    Thương hiệu
-                                </th>
+                                <th>Thương hiệu</th>
 
-                                <th>
-                                    Giá
-                                </th>
+                                <th>Giá</th>
 
-                                <th>
-                                    Tồn kho
-                                </th>
+                                <th>Tồn kho</th>
 
-                                <th>
-                                    Trạng thái
-                                </th>
+                                <th>Trạng thái</th>
 
-                                <th>
-                                    Thao tác
-                                </th>
+                                <th>Thao tác</th>
 
                             </tr>
 
@@ -230,14 +204,12 @@
                         <tbody id="productTableBody">
 
                             <tr>
-
                                 <td
                                     colspan="6"
                                     class="admin-table-loading"
                                 >
                                     Đang tải sản phẩm...
                                 </td>
-
                             </tr>
 
                         </tbody>
@@ -260,7 +232,6 @@
     >
 
         <div class="admin-modal-overlay"></div>
-
 
         <div class="admin-modal-box">
 
@@ -315,6 +286,7 @@
                 <!-- BRAND + CATEGORY -->
                 <div class="admin-form-row">
 
+                    <!-- BRAND -->
                     <div class="admin-form-group">
 
                         <label for="productBrand">
@@ -322,36 +294,48 @@
                             <span>*</span>
                         </label>
 
-                        <select
+                        <input
+                            type="text"
                             id="productBrand"
+                            list="brandSuggestions"
+                            placeholder="Nhập hoặc chọn thương hiệu"
+                            autocomplete="off"
                             required
                         >
 
-                            <option value="">
-                                Chọn thương hiệu
-                            </option>
+                        <!-- DANH SÁCH THƯƠNG HIỆU GỢI Ý -->
+                        <datalist id="brandSuggestions">
 
-                            <option value="Apple">
-                                Apple
-                            </option>
+                            <option value="Apple"></option>
+                            <option value="Samsung"></option>
+                            <option value="Xiaomi"></option>
+                            <option value="OPPO"></option>
+                            <option value="Vivo"></option>
+                            <option value="Realme"></option>
+                            <option value="Huawei"></option>
+                            <option value="Honor"></option>
+                            <option value="Google Pixel"></option>
+                            <option value="OnePlus"></option>
+                            <option value="ASUS"></option>
+                            <option value="Sony"></option>
+                            <option value="Nokia"></option>
+                            <option value="Motorola"></option>
+                            <option value="Nothing"></option>
+                            <option value="Tecno"></option>
+                            <option value="Infinix"></option>
+                            <option value="ZTE"></option>
+                            <option value="Lenovo"></option>
 
-                            <option value="Samsung">
-                                Samsung
-                            </option>
+                        </datalist>
 
-                            <option value="Xiaomi">
-                                Xiaomi
-                            </option>
-
-                            <option value="OPPO">
-                                OPPO
-                            </option>
-
-                        </select>
+                        <small>
+                            Chọn thương hiệu có sẵn hoặc nhập thương hiệu mới.
+                        </small>
 
                     </div>
 
 
+                    <!-- CATEGORY -->
                     <div class="admin-form-group">
 
                         <label for="productCategory">
@@ -366,18 +350,6 @@
 
                             <option value="">
                                 Chọn danh mục
-                            </option>
-
-                            <option value="Điện thoại">
-                                Điện thoại
-                            </option>
-
-                            <option value="iPhone">
-                                iPhone
-                            </option>
-
-                            <option value="Android">
-                                Android
                             </option>
 
                         </select>
@@ -502,7 +474,6 @@
 
         <div class="admin-modal-overlay"></div>
 
-
         <div class="admin-confirm-box">
 
             <div class="admin-confirm-icon">
@@ -543,6 +514,7 @@
 
 
     <script type="module" src="./products.js"></script>
+
 </body>
 
 </html>

@@ -54,6 +54,71 @@ const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
 const productForm = document.getElementById("productForm");
 const productCategory = document.getElementById("productCategory");
 
+const productBrand = document.getElementById("productBrand");
+
+
+// ========================================
+// DANH SÁCH THƯƠNG HIỆU GỢI Ý
+// ========================================
+
+const defaultBrands = [
+    "Apple",
+    "Samsung",
+    "Xiaomi",
+    "OPPO",
+    "Vivo",
+    "Realme",
+    "Huawei",
+    "Honor",
+    "Google Pixel",
+    "OnePlus",
+    "ASUS",
+    "Sony",
+    "Nokia",
+    "Motorola",
+    "Nothing",
+    "Tecno",
+    "Infinix",
+    "ZTE",
+    "Lenovo"
+];
+
+
+// ========================================
+// HIỂN THỊ GỢI Ý THƯƠNG HIỆU
+// ========================================
+
+function renderBrandSuggestions() {
+
+    const datalist = document.getElementById("brandSuggestions");
+
+    if (!datalist) return;
+
+    const existingBrands = products
+        .map(product => String(product.brand || "").trim())
+        .filter(Boolean);
+
+    const allBrands = [
+        ...new Set([
+            ...defaultBrands,
+            ...existingBrands
+        ])
+    ].sort((a, b) => a.localeCompare(b, "vi"));
+
+    datalist.innerHTML = "";
+
+    allBrands.forEach(brand => {
+
+        const option = document.createElement("option");
+
+        option.value = brand;
+
+        datalist.appendChild(option);
+
+    });
+
+}
+
 
 // ========================================
 // KIỂM TRA TÀI KHOẢN ADMIN
@@ -85,16 +150,9 @@ onAuthStateChanged(auth, async (user) => {
         }
 
         const userData = userSnap.data();
-
         const role = userData.role;
 
         console.log("Role gốc:", JSON.stringify(role));
-        console.log(
-            "Role sau trim:",
-            JSON.stringify(
-                typeof role === "string" ? role.trim() : role
-            )
-        );
 
         currentUserIsAdmin =
             typeof role === "string" &&
@@ -116,7 +174,7 @@ onAuthStateChanged(auth, async (user) => {
 
 
 // ========================================
-// KIỂM TRA QUYỀN TRƯỚC KHI GHI DỮ LIỆU
+// KIỂM TRA QUYỀN ADMIN
 // ========================================
 
 function checkAdminPermission() {
@@ -132,6 +190,7 @@ function checkAdminPermission() {
     }
 
     return true;
+
 }
 
 
@@ -223,6 +282,48 @@ function renderCategoryOptions(selectedCategory = "") {
 
 
 // ========================================
+// HIỂN THỊ BỘ LỌC THƯƠNG HIỆU
+// ========================================
+
+function renderBrandFilterOptions() {
+
+    if (!productBrandFilter) return;
+
+    const selectedBrand = productBrandFilter.value;
+
+    const brands = [
+        ...new Set(
+            products
+                .map(product => String(product.brand || "").trim())
+                .filter(Boolean)
+        )
+    ].sort((a, b) => a.localeCompare(b, "vi"));
+
+    productBrandFilter.innerHTML = `
+        <option value="">
+            Tất cả thương hiệu
+        </option>
+    `;
+
+    brands.forEach(brand => {
+
+        const option = document.createElement("option");
+
+        option.value = brand;
+        option.textContent = brand;
+
+        productBrandFilter.appendChild(option);
+
+    });
+
+    if (brands.includes(selectedBrand)) {
+        productBrandFilter.value = selectedBrand;
+    }
+
+}
+
+
+// ========================================
 // LOAD PRODUCTS
 // ========================================
 
@@ -247,6 +348,13 @@ async function loadProducts() {
             "sản phẩm"
         );
 
+        // Cập nhật danh sách thương hiệu
+        renderBrandFilterOptions();
+
+        // Cập nhật gợi ý thương hiệu
+        renderBrandSuggestions();
+
+        // Hiển thị sản phẩm
         renderProducts();
 
     } catch (error) {
@@ -304,12 +412,12 @@ function renderProducts() {
 
     // LỌC THƯƠNG HIỆU
 
-    const brand = productBrandFilter.value;
+    const brand = productBrandFilter.value.trim();
 
     if (brand) {
 
-        result = result.filter(
-            product => product.brand === brand
+        result = result.filter(product =>
+            String(product.brand || "").trim() === brand
         );
 
     }
@@ -510,6 +618,8 @@ async function openAddModal() {
 
     renderCategoryOptions();
 
+    renderBrandSuggestions();
+
     productModal.classList.add("show");
 
 }
@@ -558,6 +668,8 @@ async function editProduct(id) {
     await loadCategories();
 
     renderCategoryOptions(product.category || "");
+
+    renderBrandSuggestions();
 
     document.getElementById("productName").value =
         product.name || "";
@@ -631,7 +743,7 @@ async function saveProduct(event) {
     }
 
     if (!brand) {
-        alert("Vui lòng chọn thương hiệu.");
+        alert("Vui lòng nhập thương hiệu.");
         return;
     }
 
@@ -785,31 +897,39 @@ async function confirmDelete() {
 // ========================================
 
 if (addProductBtn) {
+
     addProductBtn.addEventListener(
         "click",
         openAddModal
     );
+
 }
 
 if (closeModalBtn) {
+
     closeModalBtn.addEventListener(
         "click",
         closeProductModal
     );
+
 }
 
 if (cancelModalBtn) {
+
     cancelModalBtn.addEventListener(
         "click",
         closeProductModal
     );
+
 }
 
 if (productForm) {
+
     productForm.addEventListener(
         "submit",
         saveProduct
     );
+
 }
 
 if (cancelDeleteBtn) {
@@ -825,31 +945,39 @@ if (cancelDeleteBtn) {
 }
 
 if (confirmDeleteBtn) {
+
     confirmDeleteBtn.addEventListener(
         "click",
         confirmDelete
     );
+
 }
 
 if (productSearch) {
+
     productSearch.addEventListener(
         "input",
         renderProducts
     );
+
 }
 
 if (productBrandFilter) {
+
     productBrandFilter.addEventListener(
         "change",
         renderProducts
     );
+
 }
 
 if (productSort) {
+
     productSort.addEventListener(
         "change",
         renderProducts
     );
+
 }
 
 
@@ -862,10 +990,12 @@ const productOverlay = document.querySelector(
 );
 
 if (productOverlay) {
+
     productOverlay.addEventListener(
         "click",
         closeProductModal
     );
+
 }
 
 const deleteOverlay = document.querySelector(
