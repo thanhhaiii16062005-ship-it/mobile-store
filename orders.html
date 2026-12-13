@@ -4,19 +4,332 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Đặt hàng - HHHMOBILE STORE</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="chatbot.css">
 
     <style>
-        /* Thanh toán QR ngân hàng */
+        /* ===== CHECKOUT DESIGN ===== */
+
+        .orders-page {
+            background: #f7f7f5;
+            padding: 45px 0 70px;
+            min-height: 75vh;
+        }
+
+        .orders-page .container {
+            max-width: 1200px;
+        }
+
+        .checkout-heading {
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px 35px;
+            margin-bottom: 28px;
+            border: 1px solid #eee;
+            box-shadow: 0 5px 20px rgba(0,0,0,.035);
+        }
+
+        .checkout-heading p {
+            color: #ad8a42;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin: 0 0 10px;
+        }
+
+        .checkout-heading h1 {
+            font-size: 30px;
+            margin: 0 0 8px;
+            color: #171717;
+        }
+
+        .checkout-heading > span {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Progress */
+
+        .checkout-progress {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+            max-width: 520px;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ad8a42;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .progress-number {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #c9a85f;
+            color: white;
+        }
+
+        .progress-line {
+            height: 2px;
+            flex: 1;
+            background: #e7dcc1;
+        }
+
+        /* Layout */
+
+        .order-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .order-form-card,
+        .order-summary-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 22px rgba(0,0,0,.035);
+        }
+
+        .order-form-card h2,
+        .order-summary-card h2 {
+            font-size: 21px;
+            color: #171717;
+            margin: 0 0 25px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-description {
+            color: #888;
+            font-size: 13px;
+            margin: -15px 0 22px;
+        }
+
+        /* Form */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group > label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .orders-page input:not([type="radio"]),
+        .orders-page textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #e4e4e4;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fafafa;
+            color: #222;
+            outline: none;
+            transition: .25s;
+        }
+
+        .orders-page input:not([type="radio"]) {
+            height: 49px;
+        }
+
+        .orders-page textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .orders-page input:focus,
+        .orders-page textarea:focus {
+            border-color: #c6a35d;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(198,163,93,.12);
+        }
+
+        /* Payment */
+
+        .payment-section {
+            margin-top: 30px;
+        }
+
+        .payment-title {
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            margin-bottom: 15px !important;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .payment-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            padding: 17px;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .25s;
+            background: #fff;
+        }
+
+        .payment-card:hover {
+            border-color: #c6a35d;
+            background: #fffdf8;
+        }
+
+        .payment-card:has(input:checked) {
+            border: 1.5px solid #c6a35d;
+            background: #fffaf0;
+        }
+
+        .payment-card input[type="radio"] {
+            accent-color: #b38b3d;
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .payment-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: #f7f2e7;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .payment-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 15px;
+        }
+
+        .payment-content strong {
+            font-size: 14px;
+            color: #222;
+        }
+
+        .payment-content span {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        .payment-check {
+            margin-left: auto;
+            color: #b38b3d;
+            font-weight: bold;
+            opacity: 0;
+        }
+
+        .payment-card:has(input:checked) .payment-check {
+            opacity: 1;
+        }
+
+        /* Submit */
+
+        .order-submit-btn {
+            width: 100%;
+            min-height: 53px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #c5a15b;
+            color: #171717;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .order-submit-btn:hover {
+            background: #b18a40;
+            transform: translateY(-2px);
+        }
+
+        #orderMessage {
+            margin-top: 15px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Summary */
+
+        .order-summary-card {
+            position: sticky;
+            top: 20px;
+        }
+
+        #orderSummary {
+            color: #333;
+        }
+
+        #orderSummary p {
+            line-height: 1.6;
+        }
+
+        #orderSummary img {
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        #orderSummary .order-summary-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #e8e8e8;
+            font-size: 17px;
+            font-weight: 800;
+            color: #171717;
+        }
+
+        .summary-note {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            margin-top: 20px;
+            background: #faf7ef;
+            border-radius: 10px;
+            color: #856b36;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* QR */
+
         .bank-payment-box {
-            margin-top: 24px;
-            padding: 24px;
-            border: 1px solid #e1c77a;
-            border-radius: 16px;
+            margin-top: 25px;
+            padding: 23px;
+            border: 1px solid #e5d2a4;
+            border-radius: 14px;
             background: #fffdf7;
         }
 
@@ -26,6 +339,7 @@
 
         .bank-payment-box h3 {
             margin-top: 0;
+            color: #222;
         }
 
         .bank-qr-layout {
@@ -38,7 +352,7 @@
 
         #bankQrImage {
             display: block;
-            width: 260px;
+            width: 240px;
             max-width: 100%;
             height: auto;
             margin: 0 auto;
@@ -65,35 +379,108 @@
 
         .bank-payment-note {
             margin-top: 20px;
-            color: #8a5b00;
-            font-size: 13px;
-            line-height: 1.6;
+            color: #856b36;
+            font-size: 12px;
+            line-height: 1.7;
         }
 
         .bank-qr-error {
             color: #b42318;
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        #orderMessage {
-            margin-top: 12px;
-            line-height: 1.6;
+        /* Success */
+
+        .order-success {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 18px;
+            padding: 45px 25px;
+            margin-top: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
         }
 
-        #orderSummary .order-summary-total {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid #ddd;
+        .success-icon {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            background: #eaf7ee;
+            color: #24944b;
+            font-size: 32px;
+            border-radius: 50%;
+        }
+
+        .order-success h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .order-success p {
+            color: #777;
+            line-height: 1.7;
         }
 
         #orderCode {
+            color: #b18a40;
             overflow-wrap: anywhere;
         }
 
+        /* Footer */
+
+        .orders-page + .footer {
+            margin-top: 0;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 850px) {
+            .order-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary-card {
+                position: static;
+                order: -1;
+            }
+        }
+
         @media (max-width: 600px) {
+            .orders-page {
+                padding: 22px 0 40px;
+            }
+
+            .checkout-heading {
+                padding: 23px 20px;
+            }
+
+            .checkout-heading h1 {
+                font-size: 24px;
+            }
+
+            .order-form-card,
+            .order-summary-card {
+                padding: 20px 16px;
+                border-radius: 14px;
+            }
+
+            .order-form-card h2,
+            .order-summary-card h2 {
+                font-size: 19px;
+            }
+
+            .progress-step {
+                font-size: 11px;
+                gap: 5px;
+            }
+
+            .progress-number {
+                width: 24px;
+                height: 24px;
+            }
+
             .bank-payment-box {
                 padding: 16px;
             }
@@ -109,7 +496,7 @@
 
             #bankQrImage {
                 width: 100%;
-                max-width: 280px;
+                max-width: 260px;
             }
         }
     </style>
@@ -117,6 +504,7 @@
 
 <body>
 
+<!-- HEADER -->
 <header class="header">
     <div class="container header-container">
 
@@ -135,42 +523,83 @@
     </div>
 </header>
 
+<!-- MAIN -->
 <main class="orders-page">
     <div class="container">
 
-        <div class="page-heading">
-            <p>CHECKOUT</p>
-            <h1>Thông tin đặt hàng</h1>
+        <!-- HEADING -->
+        <div class="checkout-heading">
+
+            <p>HHHMOBILE STORE / CHECKOUT</p>
+
+            <h1>Hoàn tất đơn hàng</h1>
+
+            <span>
+                Vui lòng kiểm tra thông tin và xác nhận đơn hàng của bạn.
+            </span>
+
+            <div class="checkout-progress">
+
+                <div class="progress-step">
+                    <div class="progress-number">1</div>
+                    Giỏ hàng
+                </div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-step">
+                    <div class="progress-number">2</div>
+                    Đặt hàng
+                </div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-step">
+                    <div class="progress-number">3</div>
+                    Hoàn tất
+                </div>
+
+            </div>
+
         </div>
 
+        <!-- ORDER LAYOUT -->
         <div class="order-layout">
 
-            <!-- FORM ĐẶT HÀNG -->
+            <!-- LEFT: FORM -->
             <section class="order-form-card">
 
-                <h2>Thông tin nhận hàng</h2>
+                <h2>📦 Thông tin nhận hàng</h2>
+
+                <p class="section-description">
+                    Nhập chính xác thông tin để chúng tôi giao hàng đến bạn.
+                </p>
 
                 <form id="orderForm">
 
                     <div class="form-group">
-                        <label for="customerName">Họ và tên</label>
+                        <label for="customerName">
+                            Họ và tên *
+                        </label>
 
                         <input
                             type="text"
                             id="customerName"
-                            placeholder="Nhập họ và tên"
+                            placeholder="Ví dụ: Nguyễn Văn A"
                             autocomplete="name"
                             required
                         >
                     </div>
 
                     <div class="form-group">
-                        <label for="customerPhone">Số điện thoại</label>
+                        <label for="customerPhone">
+                            Số điện thoại *
+                        </label>
 
                         <input
                             type="tel"
                             id="customerPhone"
-                            placeholder="Nhập số điện thoại"
+                            placeholder="Nhập số điện thoại nhận hàng"
                             autocomplete="tel"
                             required
                         >
@@ -178,29 +607,31 @@
 
                     <div class="form-group">
                         <label for="customerAddress">
-                            Địa chỉ nhận hàng
+                            Địa chỉ nhận hàng *
                         </label>
 
                         <textarea
                             id="customerAddress"
                             rows="4"
-                            placeholder="Nhập địa chỉ nhận hàng"
+                            placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố..."
                             autocomplete="street-address"
                             required
                         ></textarea>
                     </div>
 
                     <div class="form-group">
-                        <label for="orderNote">Ghi chú</label>
+                        <label for="orderNote">
+                            Ghi chú đơn hàng
+                        </label>
 
                         <textarea
                             id="orderNote"
                             rows="3"
-                            placeholder="Ghi chú cho đơn hàng (không bắt buộc)"
+                            placeholder="Ghi chú thêm cho người bán (không bắt buộc)"
                         ></textarea>
                     </div>
 
-                    <!-- PHƯƠNG THỨC THANH TOÁN -->
+                    <!-- PAYMENT -->
                     <div class="form-group payment-section">
 
                         <label class="payment-title">
@@ -210,6 +641,7 @@
                         <div class="payment-options">
 
                             <label class="payment-card">
+
                                 <input
                                     type="radio"
                                     name="paymentMethod"
@@ -220,19 +652,18 @@
                                 <div class="payment-icon">💵</div>
 
                                 <div class="payment-content">
-                                    <strong>
-                                        Thanh toán khi nhận hàng
-                                    </strong>
-
+                                    <strong>Thanh toán khi nhận hàng</strong>
                                     <span>
-                                        Thanh toán trực tiếp khi nhận sản phẩm
+                                        Thanh toán trực tiếp khi nhận sản phẩm.
                                     </span>
                                 </div>
 
                                 <div class="payment-check">✓</div>
+
                             </label>
 
                             <label class="payment-card">
+
                                 <input
                                     type="radio"
                                     name="paymentMethod"
@@ -242,19 +673,18 @@
                                 <div class="payment-icon">🏦</div>
 
                                 <div class="payment-content">
-                                    <strong>
-                                        Chuyển khoản ngân hàng
-                                    </strong>
-
+                                    <strong>Chuyển khoản ngân hàng</strong>
                                     <span>
-                                        Quét mã QR để chuyển khoản
+                                        Quét mã QR để chuyển khoản.
                                     </span>
                                 </div>
 
                                 <div class="payment-check">✓</div>
+
                             </label>
 
                             <label class="payment-card">
+
                                 <input
                                     type="radio"
                                     name="paymentMethod"
@@ -265,13 +695,13 @@
 
                                 <div class="payment-content">
                                     <strong>Ví điện tử</strong>
-
                                     <span>
-                                        Phương thức ví điện tử
+                                        Phương thức thanh toán ví điện tử.
                                     </span>
                                 </div>
 
                                 <div class="payment-check">✓</div>
+
                             </label>
 
                         </div>
@@ -281,7 +711,7 @@
                         type="submit"
                         class="btn btn-primary order-submit-btn"
                     >
-                        Đặt hàng
+                        XÁC NHẬN ĐẶT HÀNG →
                     </button>
 
                     <div
@@ -292,12 +722,13 @@
 
                 </form>
 
-                <!-- QR NẰM NGOÀI FORM ĐỂ KHÔNG BỊ ẨN SAU KHI ĐẶT HÀNG -->
+                <!-- BANK QR -->
                 <div
                     id="bankPaymentBox"
                     class="bank-payment-box"
                     hidden
                 >
+
                     <h3>🏦 Thanh toán chuyển khoản</h3>
 
                     <p>
@@ -307,6 +738,7 @@
                     <div class="bank-qr-layout">
 
                         <div>
+
                             <img
                                 id="bankQrImage"
                                 src=""
@@ -318,9 +750,9 @@
                                 class="bank-qr-error"
                                 hidden
                             >
-                                Không tải được mã QR.
-                                Vui lòng kiểm tra kết nối Internet.
+                                Không tải được mã QR. Vui lòng kiểm tra kết nối Internet.
                             </p>
+
                         </div>
 
                         <div class="bank-info">
@@ -360,32 +792,41 @@
                             </p>
 
                         </div>
+
                     </div>
 
                     <p class="bank-payment-note">
-                        Vui lòng kiểm tra tên người nhận, số tiền và
-                        nội dung trước khi chuyển khoản. Đơn hàng chỉ
-                        được xác nhận đã thanh toán sau khi kiểm tra
-                        giao dịch thực tế.
+                        Vui lòng kiểm tra tên người nhận, số tiền và nội dung
+                        trước khi chuyển khoản. Đơn hàng chỉ được xác nhận đã
+                        thanh toán sau khi kiểm tra giao dịch thực tế.
                     </p>
+
                 </div>
 
             </section>
 
-            <!-- TÓM TẮT ĐƠN HÀNG -->
+            <!-- RIGHT: SUMMARY -->
             <aside class="order-summary-card">
 
-                <h2>Đơn hàng của bạn</h2>
+                <h2>🛍️ Đơn hàng của bạn</h2>
 
                 <div id="orderSummary">
                     <p>Đang tải đơn hàng...</p>
+                </div>
+
+                <div class="summary-note">
+                    <span>🔒</span>
+                    <span>
+                        Thông tin đặt hàng của bạn được sử dụng để xử lý
+                        và giao đơn hàng.
+                    </span>
                 </div>
 
             </aside>
 
         </div>
 
-        <!-- THÔNG BÁO ĐẶT HÀNG THÀNH CÔNG -->
+        <!-- SUCCESS -->
         <section
             id="orderSuccess"
             class="order-success"
@@ -416,12 +857,14 @@
     </div>
 </main>
 
+<!-- FOOTER -->
 <footer class="footer">
     <div class="footer-bottom">
         <p>© 2026 HHHMOBILE STORE. All rights reserved.</p>
     </div>
 </footer>
 
+<!-- JAVASCRIPT -->
 <script src="js/cart.js"></script>
 <script type="module" src="js/orders.js"></script>
 <script type="module" src="js/firebase.js"></script>
@@ -433,6 +876,7 @@
     document
         .getElementById("copyTransferContent")
         ?.addEventListener("click", async function () {
+
             const content = document
                 .getElementById("bankPaymentContent")
                 ?.textContent
@@ -451,7 +895,7 @@
             }
         });
 
-    // Báo lỗi khi ảnh QR không tải được
+    // Kiểm tra ảnh QR
     document
         .getElementById("bankQrImage")
         ?.addEventListener("error", function () {

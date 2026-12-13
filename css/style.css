@@ -7086,3 +7086,343 @@ body {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* =====================================
+   CHECKOUT - HHHMOBILE STORE
+===================================== */
+
+.orders-page {
+    background: #f6f6f4;
+    padding: 50px 0 80px;
+    min-height: 80vh;
+}
+
+.orders-page .container {
+    max-width: 1250px;
+}
+
+/* Tiêu đề */
+.page-heading {
+    background: #171717;
+    color: white;
+    padding: 35px 40px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.06);
+}
+
+.page-heading p {
+    color: #d5b56d;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.page-heading h1 {
+    color: white;
+    font-size: 32px;
+    margin: 0;
+}
+
+/* Bố cục */
+.order-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Các khung nội dung */
+.order-form-card,
+.order-summary-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #ececec;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.order-form-card h2,
+.order-summary-card h2 {
+    font-size: 23px;
+    color: #171717;
+    margin: 0 0 25px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Form */
+.order-form-card .form-group {
+    margin-bottom: 22px;
+}
+
+.order-form-card .form-group > label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.order-form-card input:not([type="radio"]),
+.order-form-card textarea {
+    width: 100%;
+    padding: 15px 17px;
+    border: 1px solid #dedede;
+    border-radius: 11px;
+    background: #fafafa;
+    font-size: 14px;
+    outline: none;
+    transition: .25s;
+    box-sizing: border-box;
+}
+
+.order-form-card input:focus,
+.order-form-card textarea:focus {
+    border-color: #c6a45c;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(198,164,92,.12);
+}
+
+.order-form-card textarea {
+    resize: vertical;
+}
+
+/* Phương thức thanh toán */
+.payment-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 15px;
+}
+
+.payment-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #e5e5e5;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: .25s;
+    position: relative;
+}
+
+.payment-card:hover {
+    border-color: #c6a45c;
+    background: #fffdf7;
+}
+
+.payment-card:has(input:checked) {
+    border: 2px solid #c6a45c;
+    background: #fffaf0;
+}
+
+.payment-card input {
+    accent-color: #b9964d;
+    width: 17px;
+    height: 17px;
+}
+
+.payment-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f0e3;
+    border-radius: 11px;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.payment-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.payment-content strong {
+    font-size: 14px;
+    color: #222;
+}
+
+.payment-content span {
+    font-size: 12px;
+    color: #888;
+}
+
+.payment-check {
+    margin-left: auto;
+    color: #b9964d;
+    font-weight: bold;
+}
+
+/* Nút đặt hàng */
+.order-submit-btn {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: #c6a45c;
+    color: #171717;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+    margin-top: 10px;
+}
+
+.order-submit-btn:hover {
+    background: #b18d43;
+    transform: translateY(-2px);
+}
+
+.order-submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Tóm tắt đơn hàng */
+.order-summary-card {
+    position: sticky;
+    top: 25px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.order-item-info strong {
+    color: #222;
+    font-size: 14px;
+}
+
+.order-item-info span {
+    color: #888;
+    font-size: 13px;
+}
+
+.order-item > strong {
+    color: #222;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+#orderSummary .order-summary-total {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px dashed #ddd;
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+}
+
+#orderSummary .order-summary-total strong:last-child {
+    color: #b18d43;
+    font-size: 21px;
+}
+
+/* QR thanh toán */
+.bank-payment-box {
+    background: #fffdf7;
+    border: 1px solid #e5d3a5;
+    border-radius: 15px;
+    margin-top: 25px;
+    padding: 22px;
+}
+
+.bank-payment-box h3 {
+    color: #222;
+    font-size: 19px;
+}
+
+/* Đặt hàng thành công */
+.order-success {
+    margin-top: 30px;
+    padding: 45px 25px;
+    text-align: center;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e8f7ec;
+    color: #24964b;
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.order-success h2 {
+    color: #222;
+    font-size: 26px;
+}
+
+.order-success p {
+    color: #777;
+    margin: 15px 0;
+}
+
+/* Thông báo */
+#orderMessage {
+    color: #c0392b;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .order-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary-card {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .orders-page {
+        padding: 25px 0 45px;
+    }
+
+    .page-heading {
+        padding: 25px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+    }
+
+    .order-form-card,
+    .order-summary-card {
+        padding: 20px;
+    }
+
+    .payment-card {
+        padding: 13px;
+    }
+}
