@@ -1,6 +1,3 @@
-// =====================================================
-// QUẢN LÝ DANH MỤC - MOBILE STORE
-// =====================================================
 
 import { db } from "../js/firebase.js";
 
@@ -14,214 +11,199 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-// =====================================================
-// BIẾN
-// =====================================================
-
 let categories = [];
 
-// =====================================================
-// LẤY DANH MỤC
-// =====================================================
+const categoryCollection = collection(db, "categories");
 
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// TẢI DANH MỤC
 async function loadCategories() {
+    const list = document.getElementById("categoryList");
 
-    const categoryList = document.getElementById("categoryList");
+    if (!list) return;
 
-    if (!categoryList) return;
-
-    categoryList.innerHTML = `
-        <div class="loading-products">
-            Đang tải danh mục...
-        </div>
+    list.innerHTML = `
+        <div class="category-empty">Đang tải danh mục...</div>
     `;
 
     try {
-
-        const snapshot = await getDocs(
-            collection(db, "categories")
-        );
+        const snapshot = await getDocs(categoryCollection);
 
         categories = snapshot.docs.map(item => ({
             id: item.id,
             ...item.data()
         }));
 
-        console.log(
-            "✅ Đã tải",
-            categories.length,
-            "danh mục"
-        );
-
         renderCategories();
 
     } catch (error) {
+        console.error("Lỗi tải danh mục:", error);
 
-        console.error(
-            "❌ Lỗi tải danh mục:",
-            error
-        );
-
-        categoryList.innerHTML = `
-            <div class="empty-state">
-                ❌ Không thể tải danh mục.
-                <br><br>
-                ${error.message}
+        list.innerHTML = `
+            <div class="category-empty">
+                <div class="empty-icon">⚠️</div>
+                <h3>Không thể tải danh mục</h3>
+                <p>${escapeHTML(error.message)}</p>
             </div>
         `;
     }
 }
 
-// =====================================================
+// CẬP NHẬT SỐ LƯỢNG
+function updateCategoryCount() {
+    const count = document.getElementById("categoryCount");
+    const badge = document.getElementById("categoryBadge");
+
+    if (count) count.textContent = categories.length;
+
+    if (badge) {
+        badge.textContent = `${categories.length} danh mục`;
+    }
+}
+
 // HIỂN THỊ DANH MỤC
-// =====================================================
-
 function renderCategories() {
+    const list = document.getElementById("categoryList");
 
-    const categoryList =
-        document.getElementById("categoryList");
+    if (!list) return;
 
-    if (!categoryList) return;
+    updateCategoryCount();
 
-    if (categories.length === 0) {
+    const search = (
+        document.getElementById("categorySearch")?.value || ""
+    ).trim().toLowerCase();
 
-        categoryList.innerHTML = `
-            <div class="empty-state">
-                <div style="font-size: 40px;">📂</div>
+    const filtered = categories.filter(category =>
+        (category.name || "").toLowerCase().includes(search)
+    );
 
-                <h3>Chưa có danh mục</h3>
-
+    if (filtered.length === 0) {
+        list.innerHTML = `
+            <div class="category-empty">
+                <div class="empty-icon">📂</div>
+                <h3>${search ? "Không tìm thấy danh mục" : "Chưa có danh mục"}</h3>
                 <p>
-                    Hãy thêm danh mục đầu tiên.
+                    ${search
+                        ? "Thử tìm kiếm bằng tên khác."
+                        : "Hãy thêm danh mục đầu tiên của bạn."}
                 </p>
             </div>
         `;
-
         return;
     }
 
-    categoryList.innerHTML = categories.map(
-        (category, index) => `
-            <div class="admin-category-item">
+    list.innerHTML = `
+        <div class="category-table-wrap">
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tên danh mục</th>
+                        <th>Mã danh mục</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
 
-                <div>
-                    <strong>
-                        ${index + 1}.
-                        ${category.name || "Chưa đặt tên"}
-                    </strong>
+                <tbody>
+                    ${filtered.map((category, index) => `
+                        <tr>
+                            <td>${index + 1}</td>
 
-                    <small>
-                        ID: ${category.id}
-                    </small>
-                </div>
+                            <td>
+                                <div class="category-name">
+                                    <span class="category-symbol">📱</span>
+                                    <span>${escapeHTML(category.name || "Chưa đặt tên")}</span>
+                                </div>
+                            </td>
 
-                <div class="admin-actions">
+                            <td>
+                                <span class="category-id">
+                                    ${escapeHTML(category.id)}
+                                </span>
+                            </td>
 
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
-                        onclick="editCategory('${category.id}')"
-                    >
-                        ✏️ Sửa
-                    </button>
+                            <td>
+                                <div class="category-actions">
+                                    <button
+                                        type="button"
+                                        class="btn-edit"
+                                        data-action="edit"
+                                        data-id="${escapeHTML(category.id)}"
+                                    >✏️ Sửa</button>
 
-                    <button
-                        type="button"
-                        class="btn btn-danger"
-                        onclick="deleteCategory('${category.id}')"
-                    >
-                        🗑️ Xóa
-                    </button>
-
-                </div>
-
-            </div>
-        `
-    ).join("");
+                                    <button
+                                        type="button"
+                                        class="btn-delete"
+                                        data-action="delete"
+                                        data-id="${escapeHTML(category.id)}"
+                                    >🗑 Xóa</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
 }
 
-// =====================================================
 // THÊM DANH MỤC
-// =====================================================
-
 async function addCategory(event) {
-
     event.preventDefault();
 
-    const input =
-        document.getElementById("categoryName");
-
-    if (!input) return;
-
+    const input = document.getElementById("categoryName");
     const name = input.value.trim();
 
     if (!name) {
-
-        alert(
-            "⚠️ Vui lòng nhập tên danh mục!"
-        );
-
+        alert("Vui lòng nhập tên danh mục!");
         return;
     }
 
-    // Kiểm tra trùng tên
-
-    const exists = categories.some(
-        category =>
-            (category.name || "").toLowerCase()
-            === name.toLowerCase()
+    const exists = categories.some(category =>
+        (category.name || "").toLowerCase() === name.toLowerCase()
     );
 
     if (exists) {
-
-        alert(
-            "⚠️ Danh mục này đã tồn tại!"
-        );
-
+        alert("Danh mục này đã tồn tại!");
         return;
     }
 
+    const button = event.submitter;
+    if (button) button.disabled = true;
+
     try {
+        await addDoc(categoryCollection, {
+            name,
+            createdAt: serverTimestamp()
+        });
 
-        await addDoc(
-            collection(db, "categories"),
-            {
-                name: name,
-                createdAt: serverTimestamp()
-            }
-        );
-
-        alert(
-            "✅ Thêm danh mục thành công!"
-        );
+        alert("Thêm danh mục thành công!");
 
         input.value = "";
 
         await loadCategories();
 
     } catch (error) {
+        console.error("Lỗi thêm danh mục:", error);
+        alert("Không thể thêm danh mục: " + error.message);
 
-        console.error(
-            "❌ Lỗi thêm danh mục:",
-            error
-        );
-
-        alert(
-            "❌ Không thể thêm danh mục!\n\n"
-            + error.message
-        );
+    } finally {
+        if (button) button.disabled = false;
     }
 }
 
-// =====================================================
 // SỬA DANH MỤC
-// =====================================================
-
-window.editCategory = async function(categoryId) {
-
-    const category = categories.find(
-        item => item.id === categoryId
-    );
+async function editCategory(categoryId) {
+    const category = categories.find(item => item.id === categoryId);
 
     if (!category) return;
 
@@ -235,53 +217,39 @@ window.editCategory = async function(categoryId) {
     const name = newName.trim();
 
     if (!name) {
+        alert("Tên danh mục không được để trống!");
+        return;
+    }
 
-        alert(
-            "⚠️ Tên danh mục không được để trống!"
-        );
+    const exists = categories.some(item =>
+        item.id !== categoryId &&
+        (item.name || "").toLowerCase() === name.toLowerCase()
+    );
 
+    if (exists) {
+        alert("Tên danh mục này đã tồn tại!");
         return;
     }
 
     try {
+        await updateDoc(doc(db, "categories", categoryId), {
+            name,
+            updatedAt: serverTimestamp()
+        });
 
-        await updateDoc(
-            doc(db, "categories", categoryId),
-            {
-                name: name,
-                updatedAt: serverTimestamp()
-            }
-        );
-
-        alert(
-            "✅ Cập nhật danh mục thành công!"
-        );
+        alert("Cập nhật danh mục thành công!");
 
         await loadCategories();
 
     } catch (error) {
-
-        console.error(
-            "❌ Lỗi sửa danh mục:",
-            error
-        );
-
-        alert(
-            "❌ Không thể sửa danh mục!\n\n"
-            + error.message
-        );
+        console.error("Lỗi sửa danh mục:", error);
+        alert("Không thể sửa danh mục: " + error.message);
     }
-};
+}
 
-// =====================================================
 // XÓA DANH MỤC
-// =====================================================
-
-window.deleteCategory = async function(categoryId) {
-
-    const category = categories.find(
-        item => item.id === categoryId
-    );
+async function deleteCategory(categoryId) {
+    const category = categories.find(item => item.id === categoryId);
 
     if (!category) return;
 
@@ -292,50 +260,39 @@ window.deleteCategory = async function(categoryId) {
     if (!confirmed) return;
 
     try {
+        await deleteDoc(doc(db, "categories", categoryId));
 
-        await deleteDoc(
-            doc(db, "categories", categoryId)
-        );
-
-        alert(
-            "✅ Đã xóa danh mục!"
-        );
+        alert("Đã xóa danh mục thành công!");
 
         await loadCategories();
 
     } catch (error) {
-
-        console.error(
-            "❌ Lỗi xóa danh mục:",
-            error
-        );
-
-        alert(
-            "❌ Không thể xóa danh mục!\n\n"
-            + error.message
-        );
+        console.error("Lỗi xóa danh mục:", error);
+        alert("Không thể xóa danh mục: " + error.message);
     }
-};
+}
 
-// =====================================================
-// KHỞI ĐỘNG
-// =====================================================
+// SỰ KIỆN
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("categoryForm");
+    const search = document.getElementById("categorySearch");
+    const list = document.getElementById("categoryList");
 
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
+    form?.addEventListener("submit", addCategory);
 
-        const categoryForm =
-            document.getElementById("categoryForm");
+    search?.addEventListener("input", renderCategories);
 
-        if (categoryForm) {
+    list?.addEventListener("click", event => {
+        const button = event.target.closest("button[data-action]");
 
-            categoryForm.addEventListener(
-                "submit",
-                addCategory
-            );
-        }
+        if (!button) return;
 
-        loadCategories();
-    }
-);
+        const id = button.dataset.id;
+        const action = button.dataset.action;
+
+        if (action === "edit") editCategory(id);
+        if (action === "delete") deleteCategory(id);
+    });
+
+    loadCategories();
+});
